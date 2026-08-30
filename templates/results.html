@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your AI Travel Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sand: #f5ede0; --earth: #c8a97e; --rust: #b85c38;
+      --forest: #2d4a3e; --ink: #1a1a2e; --white: #fdfaf5;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: var(--white);
+      min-height: 100vh;
+    }
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse at 15% 40%, #2d4a3e33 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 70%, #b85c3820 0%, transparent 50%),
+        linear-gradient(135deg, #0d1b2a, #1a1a2e 60%, #0f2027);
+    }
+    .bg-canvas::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #c8a97e15 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridDrift 20s linear infinite;
+    }
+    @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 40px 40px; } }
+
+    .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+    /* ── Header ── */
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(200,169,126,0.15);
+      margin-bottom: 2.5rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: inherit; }
+    .logo-mark {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--rust), var(--earth));
+      border-radius: 10px; display: grid; place-items: center; font-size: 1.2rem;
+    }
+    .logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+    .logo-text span { color: var(--earth); }
+    .back-btn {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid rgba(200,169,126,0.3);
+      border-radius: 999px;
+      color: var(--earth);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+    .back-btn:hover { background: rgba(200,169,126,0.1); }
+
+    /* ── Summary banner ── */
+    .summary {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,169,126,0.2);
+      border-radius: 18px;
+      padding: 1.8rem 2.2rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1.5rem;
+    }
+    .summary-item { text-align: center; }
+    .summary-item .val {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--earth);
+      display: block;
+    }
+    .summary-item .lbl {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6a7280;
+      margin-top: 0.2rem;
+    }
+
+    /* ── Two-column layout ── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .main-grid { grid-template-columns: 1fr; } }
+
+    /* ── Itinerary ── */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: var(--sand);
+    }
+    .day-block { margin-bottom: 2rem; }
+    .day-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .day-badge {
+      background: linear-gradient(135deg, var(--rust), #d4763a);
+      border-radius: 10px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .day-line { flex: 1; height: 1px; background: rgba(200,169,126,0.15); }
+
+    .place-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,169,126,0.15);
+      border-radius: 16px;
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+      align-items: start;
+      transition: border-color 0.2s, background 0.2s;
+      animation: fadeUp 0.5s ease both;
+    }
+    .place-card:hover {
+      border-color: rgba(200,169,126,0.35);
+      background: rgba(255,255,255,0.06);
+    }
+    .place-name {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--sand);
+    }
+    .place-desc {
+      font-size: 0.82rem;
+      color: #7a8090;
+      margin-top: 0.3rem;
+      line-height: 1.55;
+    }
+    .place-meta {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.25em 0.7em;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+    .tag-cat { color: var(--earth); border-color: rgba(200,169,126,0.35); }
+    .tag-cost { color: #80c88a; border-color: rgba(128,200,138,0.35); }
+    .tag-rating { color: #ffd17a; border-color: rgba(255,209,122,0.35); }
+
+    .place-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--earth);
+      text-align: right;
+      line-height: 1;
+    }
+    .place-score small { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.6rem; color: #6a7280; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .panel {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,169,126,0.18);
+      border-radius: 18px;
+      padding: 1.6rem;
+    }
+    .panel h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--earth);
+      margin-bottom: 1rem;
+    }
+
+    /* Rule explanations */
+    .rule-item {
+      display: flex; gap: 0.7rem;
+      align-items: flex-start;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(200,169,126,0.1);
+      font-size: 0.82rem;
+      color: #8a9090;
+      line-height: 1.5;
+    }
+    .rule-item:last-child { border: none; }
+    .rule-num {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(184,92,56,0.25);
+      color: var(--rust);
+      display: grid; place-items: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Constraints */
+    .constraint-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(200,169,126,0.1);
+      font-size: 0.85rem;
+    }
+    .constraint-row:last-child { border: none; }
+    .constraint-row .k { color: #6a7280; }
+    .constraint-row .v { color: var(--sand); font-weight: 500; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center; padding: 5rem 2rem;
+      color: #6a7280;
+    }
+    .empty-state .big { font-size: 4rem; margin-bottom: 1rem; }
+    .empty-state h2 { color: var(--sand); margin-bottom: 0.5rem; }
+
+    @keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+
+    .interests-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .int-badge {
+      background: rgba(200,169,126,0.15);
+      color: var(--earth);
+      border-radius: 999px;
+      padding: 0.25em 0.8em;
+      font-size: 0.78rem;
+      text-transform: capitalize;
+    }
+  </style>
+</head>
+<body>
+<div class="bg-canvas"></div>
+<div class="page">
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <a href="/" class="logo">
+      <div class="logo-mark">🧭</div>
+      <div class="logo-text">AI<span>Tourist</span></div>
+    </a>
+    <a href="/" class="back-btn">← New Search</a>
+  </div>
+
+  {% if result.get('error') %}
+  <div class="empty-state">
+    <div class="big">😔</div>
+    <h2>No results found</h2>
+    <p>{{ result.error }}</p>
+  </div>
+
+  {% else %}
+
+  <!-- Summary banner -->
+  <div class="summary">
+    <div class="summary-item">
+      <span class="val">{{ preferences.city }}</span>
+      <span class="lbl">Destination</span>
+    </div>
+    <div class="summary-item">
+      <span class="val">{{ result.recommendations | length }}</span>
+      <span class="lbl">Attractions</span>
+    </div>
+    <div class="summary-item">
+      <span class="val">{{ preferences.days }}</span>
+      <span class="lbl">Days</span>
+    </div>
+    <div class="summary-item">
+      <span class="val" style="text-transform:capitalize">{{ preferences.budget }}</span>
+      <span class="lbl">Budget</span>
+    </div>
+    <div class="summary-item">
+      <div class="interests-badges">
+        {% for i in preferences.interests %}
+        <span class="int-badge">{{ i }}</span>
+        {% endfor %}
+      </div>
+      <span class="lbl" style="margin-top:0.5rem">Interests</span>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="main-grid">
+
+    <!-- Left: Itinerary -->
+    <div>
+      <h2 class="section-title">📅 Your Day-by-Day Itinerary</h2>
+
+      {% if result.itinerary %}
+        {% for day in result.itinerary %}
+        <div class="day-block">
+          <div class="day-header">
+            <div class="day-badge">Day {{ day.day }}</div>
+            <div class="day-line"></div>
+          </div>
+
+          {% for place in day.places %}
+          <div class="place-card" style="animation-delay: {{ loop.index * 0.1 }}s">
+            <div>
+              <div class="place-name">{{ place.name }}</div>
+              <div class="place-desc">{{ place.description }}</div>
+              <div class="place-meta">
+                <span class="tag tag-cat">🏷 {{ place.category | title }}</span>
+                <span class="tag tag-rating">⭐ {{ place.rating }}</span>
+                <span class="tag tag-cost">
+                  {% if place.cost == 0 %}🆓 Free
+                  {% else %}🎫 ₹{{ place.cost | int }}{% endif %}
+                </span>
+              </div>
+            </div>
+            <div>
+              <div class="place-score">
+                {{ "%.1f" | format(place.score) }}
+                <small>AI Score</small>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+
+      {% else %}
+        <div class="empty-state">
+          <div class="big">🗺</div>
+          <h2>No places found</h2>
+          <p>Try adjusting your interests or budget.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Right: Sidebar -->
+    <div class="sidebar">
+
+      <!-- AI Rule Explanations -->
+      <div class="panel">
+        <h3>🤖 AI Rule Engine</h3>
+        {% for rule in result.rule_explanations %}
+        <div class="rule-item">
+          <div class="rule-num">{{ loop.index }}</div>
+          <div>{{ rule }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Constraints -->
+      <div class="panel">
+        <h3>⚙️ Derived Constraints</h3>
+        <div class="constraint-row">
+          <span class="k">Budget Limit</span>
+          <span class="v">
+            {% if result.constraints.budget_limit > 999999 %}∞ (No limit)
+            {% else %}₹{{ result.constraints.budget_limit | int }}{% endif %}
+          </span>
+        </div>
+        <div class="constraint-row">
+          <span class="k">Categories</span>
+          <span class="v">{{ result.constraints.allowed_cats | join(', ') | title }}</span>
+        </div>
+        <div class="constraint-row">
+          <span class="k">Max Places</span>
+          <span class="v">{{ result.constraints.max_places }}</span>
+        </div>
+        <div class="constraint-row">
+          <span class="k">Places / Day</span>
+          <span class="v">{{ result.constraints.places_per_day }}</span>
+        </div>
+      </div>
+
+      <!-- AI Concepts used -->
+      <div class="panel">
+        <h3>📚 AI Concepts Used</h3>
+        <div class="rule-item">
+          <div class="rule-num">✓</div>
+          <div><strong style="color:var(--sand)">Rule-Based Expert System</strong><br>IF-THEN production rules to filter attractions</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">✓</div>
+          <div><strong style="color:var(--sand)">Knowledge Representation</strong><br>Structured tourist KB in SQLite + JSON</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">✓</div>
+          <div><strong style="color:var(--sand)">Heuristic Scoring</strong><br>Weighted multi-factor evaluation function</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">✓</div>
+          <div><strong style="color:var(--sand)">Graph Search</strong><br>Nearest-neighbour route optimisation on city graph</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+</body>
+</html>

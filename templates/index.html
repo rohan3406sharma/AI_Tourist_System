@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Tourist Planner — Explore Smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:   #f5ede0;
+      --earth:  #c8a97e;
+      --rust:   #b85c38;
+      --forest: #2d4a3e;
+      --ink:    #1a1a2e;
+      --white:  #fdfaf5;
+      --glass:  rgba(255,255,255,0.12);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ink);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated map-dot background ── */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, #2d4a3e44 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, #b85c3822 0%, transparent 50%),
+        linear-gradient(135deg, #0d1b2a 0%, #1a1a2e 60%, #0f2027 100%);
+    }
+    .bg-canvas::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle, #c8a97e18 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridDrift 20s linear infinite;
+    }
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 40px 40px; }
+    }
+
+    /* ── Layout ── */
+    .page { position: relative; z-index: 1; }
+
+    header {
+      padding: 2.5rem 3rem 1rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--rust), var(--earth));
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 20px #b85c3866;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-text span { color: var(--earth); }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+    }
+    .hero-label {
+      display: inline-block;
+      border: 1px solid var(--earth);
+      color: var(--earth);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.35em 1.1em;
+      border-radius: 999px;
+      margin-bottom: 1.8rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      animation: fadeDown 0.9s ease 0.1s both;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--earth);
+      position: relative;
+    }
+    h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rust), var(--earth));
+      border-radius: 2px;
+    }
+    .hero p {
+      margin-top: 1.6rem;
+      color: #a0a8b8;
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin-left: auto; margin-right: auto;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+
+    /* ── Form card ── */
+    .form-card {
+      max-width: 760px;
+      margin: 3rem auto 5rem;
+      padding: 3rem 3.5rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,169,126,0.2);
+      border-radius: 24px;
+      backdrop-filter: blur(20px);
+      animation: fadeUp 1s ease 0.35s both;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+    @media (max-width: 580px) { .form-row { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 0.5rem; }
+    label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--earth);
+      font-weight: 500;
+    }
+    input, select {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(200,169,126,0.25);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input::placeholder { color: #5a6070; }
+    input:focus, select:focus {
+      border-color: var(--earth);
+      background: rgba(200,169,126,0.08);
+    }
+    select option { background: #1a1a2e; }
+
+    /* Interest checkboxes */
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .interest-item { position: relative; }
+    .interest-item input[type="checkbox"] { display: none; }
+    .interest-item label {
+      display: flex; align-items: center; gap: 0.65rem;
+      padding: 0.9rem 1.1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,169,126,0.2);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #c8ccd8;
+      transition: all 0.2s;
+    }
+    .interest-item input:checked + label {
+      background: rgba(184,92,56,0.18);
+      border-color: var(--rust);
+      color: var(--white);
+    }
+    .interest-item label .icon { font-size: 1.25rem; }
+
+    .field-label-main {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--earth);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%;
+      padding: 1.1rem;
+      background: linear-gradient(135deg, var(--rust) 0%, #d4763a 100%);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 30px rgba(184,92,56,0.45);
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(184,92,56,0.6); }
+    .btn-submit:active { transform: translateY(0); }
+
+    .error-msg {
+      background: rgba(184,92,56,0.2);
+      border: 1px solid var(--rust);
+      border-radius: 10px;
+      padding: 0.8rem 1.1rem;
+      color: #ffb8a0;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* How it works */
+    .how-section {
+      max-width: 900px;
+      margin: 0 auto 6rem;
+      padding: 0 2rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--sand);
+    }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+    .step-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,169,126,0.15);
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: rgba(200,169,126,0.3);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      color: var(--earth);
+    }
+    .step-card p { font-size: 0.85rem; color: #7a8090; line-height: 1.6; }
+
+    /* Animations */
+    @keyframes fadeDown { from { opacity:0; transform: translateY(-20px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeUp   { from { opacity:0; transform: translateY(30px);  } to { opacity:1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+<div class="bg-canvas"></div>
+<div class="page">
+  <header>
+    <div class="logo-mark">🧭</div>
+    <div class="logo-text">AI<span>Tourist</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-label">Powered by Rule-Based AI &amp; Graph Search</div>
+    <h1>Discover <em>India</em><br>the intelligent way</h1>
+    <p>Our AI expert system filters, scores, and routes your perfect trip — using classical AI concepts.</p>
+  </section>
+
+  <div class="form-card">
+    {% if error %}
+    <div class="error-msg">⚠ {{ error }}</div>
+    {% endif %}
+
+    <form action="/recommend" method="POST">
+      <div class="form-row">
+        <div class="field">
+          <label for="city">Destination City</label>
+          <input id="city" name="city" type="text" placeholder="e.g. Pune" value="Pune" required />
+        </div>
+        <div class="field">
+          <label for="budget">Budget Level</label>
+          <select id="budget" name="budget">
+            <option value="low">💰 Low (≤ ₹100 entry)</option>
+            <option value="medium">💳 Medium (≤ ₹500 entry)</option>
+            <option value="high">💎 High (No limit)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-label-main">Your Interests</div>
+      <div class="interest-grid">
+        <div class="interest-item">
+          <input type="checkbox" id="i-history"   name="interests" value="history">
+          <label for="i-history"><span class="icon">🏛️</span> History &amp; Heritage</label>
+        </div>
+        <div class="interest-item">
+          <input type="checkbox" id="i-nature"    name="interests" value="nature" checked>
+          <label for="i-nature"><span class="icon">🌿</span> Nature &amp; Outdoors</label>
+        </div>
+        <div class="interest-item">
+          <input type="checkbox" id="i-adventure" name="interests" value="adventure">
+          <label for="i-adventure"><span class="icon">🧗</span> Adventure &amp; Thrills</label>
+        </div>
+        <div class="interest-item">
+          <input type="checkbox" id="i-culture"   name="interests" value="culture">
+          <label for="i-culture"><span class="icon">🎭</span> Culture &amp; Arts</label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="days">Number of Days</label>
+          <select id="days" name="days">
+            {% for d in range(1,8) %}
+            <option value="{{ d }}" {% if d == 2 %}selected{% endif %}>{{ d }} Day{% if d > 1 %}s{% endif %}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">✨ Generate My AI Travel Plan</button>
+    </form>
+  </div>
+
+  <section class="how-section">
+    <h2 class="section-title">How the AI Works</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Rule-Based Filtering</h3>
+        <p>An expert system applies IF–THEN production rules to match your interests and budget against our knowledge base.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Heuristic Scoring</h3>
+        <p>Each place is scored using a weighted formula combining interest match, rating, and distance from city centre.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Graph Route Search</h3>
+        <p>A nearest-neighbour graph search (similar to A*) optimises the visiting order to minimise travel distance.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

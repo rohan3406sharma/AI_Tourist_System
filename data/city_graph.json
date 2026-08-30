@@ -1,0 +1,736 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Sinhagad Fort"
+    },
+    {
+      "id": 2,
+      "name": "Khadakwasla Dam"
+    },
+    {
+      "id": 3,
+      "name": "Pashan Lake"
+    },
+    {
+      "id": 4,
+      "name": "Vetal Hill"
+    },
+    {
+      "id": 5,
+      "name": "Aga Khan Palace"
+    },
+    {
+      "id": 6,
+      "name": "Shaniwar Wada"
+    },
+    {
+      "id": 7,
+      "name": "Osho Ashram"
+    },
+    {
+      "id": 8,
+      "name": "Rajiv Gandhi Zoo"
+    },
+    {
+      "id": 9,
+      "name": "Tribal Museum"
+    },
+    {
+      "id": 10,
+      "name": "Tikona Fort"
+    },
+    {
+      "id": 11,
+      "name": "Bungee Jumping Della"
+    },
+    {
+      "id": 12,
+      "name": "Saras Baug"
+    },
+    {
+      "id": 13,
+      "name": "Lal Mahal"
+    },
+    {
+      "id": 14,
+      "name": "Mulshi Lake"
+    },
+    {
+      "id": 15,
+      "name": "Lonavala Scenic Drive"
+    },
+    {
+      "id": 16,
+      "name": "Empress Botanical Garden"
+    },
+    {
+      "id": 17,
+      "name": "Pataleshwar Caves"
+    },
+    {
+      "id": 18,
+      "name": "Pune War Cemetery"
+    },
+    {
+      "id": 19,
+      "name": "Raja Dinkar Kelkar Museum"
+    },
+    {
+      "id": 20,
+      "name": "Rajgad Fort"
+    },
+    {
+      "id": 21,
+      "name": "Red Fort"
+    },
+    {
+      "id": 22,
+      "name": "India Gate"
+    },
+    {
+      "id": 23,
+      "name": "Qutub Minar"
+    },
+    {
+      "id": 24,
+      "name": "Humayun's Tomb"
+    },
+    {
+      "id": 25,
+      "name": "Lotus Temple"
+    },
+    {
+      "id": 26,
+      "name": "Akshardham Temple"
+    },
+    {
+      "id": 27,
+      "name": "Jama Masjid"
+    },
+    {
+      "id": 28,
+      "name": "Jantar Mantar"
+    },
+    {
+      "id": 29,
+      "name": "National Museum"
+    },
+    {
+      "id": 30,
+      "name": "Raj Ghat"
+    },
+    {
+      "id": 31,
+      "name": "Lodhi Gardens"
+    },
+    {
+      "id": 32,
+      "name": "Garden of Five Senses"
+    },
+    {
+      "id": 33,
+      "name": "Delhi Zoo"
+    },
+    {
+      "id": 34,
+      "name": "Hauz Khas Village"
+    },
+    {
+      "id": 35,
+      "name": "Adventure Island"
+    },
+    {
+      "id": 36,
+      "name": "Worlds of Wonder"
+    },
+    {
+      "id": 37,
+      "name": "Indian Mountaineering Foundation"
+    },
+    {
+      "id": 38,
+      "name": "Sanjay Van"
+    },
+    {
+      "id": 39,
+      "name": "Asola Bhatti Wildlife Sanctuary"
+    },
+    {
+      "id": 40,
+      "name": "Purana Qila"
+    },
+    {
+      "id": 41,
+      "name": "Gateway of India"
+    },
+    {
+      "id": 42,
+      "name": "Marine Drive"
+    },
+    {
+      "id": 43,
+      "name": "Elephanta Caves"
+    },
+    {
+      "id": 44,
+      "name": "Chhatrapati Shivaji Maharaj Terminus"
+    },
+    {
+      "id": 45,
+      "name": "Siddhivinayak Temple"
+    },
+    {
+      "id": 46,
+      "name": "Haji Ali Dargah"
+    },
+    {
+      "id": 47,
+      "name": "Sanjay Gandhi National Park"
+    },
+    {
+      "id": 48,
+      "name": "EsselWorld"
+    },
+    {
+      "id": 49,
+      "name": "Juhu Beach"
+    },
+    {
+      "id": 50,
+      "name": "Bandra Worli Sea Link"
+    },
+    {
+      "id": 51,
+      "name": "Kanheri Caves"
+    },
+    {
+      "id": 52,
+      "name": "Hanging Gardens"
+    },
+    {
+      "id": 53,
+      "name": "Mount Mary Church"
+    },
+    {
+      "id": 54,
+      "name": "Nehru Planetarium"
+    },
+    {
+      "id": 55,
+      "name": "Taraporewala Aquarium"
+    },
+    {
+      "id": 56,
+      "name": "Film City"
+    },
+    {
+      "id": 57,
+      "name": "Global Vipassana Pagoda"
+    },
+    {
+      "id": 58,
+      "name": "Dharavi Tour"
+    },
+    {
+      "id": 59,
+      "name": "Water Kingdom"
+    },
+    {
+      "id": 60,
+      "name": "Powai Lake"
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "distance": 8.0
+    },
+    {
+      "from": 1,
+      "to": 14,
+      "distance": 25.0
+    },
+    {
+      "from": 1,
+      "to": 20,
+      "distance": 38.0
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "distance": 12.0
+    },
+    {
+      "from": 2,
+      "to": 14,
+      "distance": 30.0
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "distance": 4.0
+    },
+    {
+      "from": 3,
+      "to": 16,
+      "distance": 6.0
+    },
+    {
+      "from": 4,
+      "to": 8,
+      "distance": 5.0
+    },
+    {
+      "from": 4,
+      "to": 9,
+      "distance": 5.5
+    },
+    {
+      "from": 5,
+      "to": 7,
+      "distance": 2.0
+    },
+    {
+      "from": 5,
+      "to": 18,
+      "distance": 3.0
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "distance": 1.5
+    },
+    {
+      "from": 6,
+      "to": 13,
+      "distance": 0.5
+    },
+    {
+      "from": 6,
+      "to": 17,
+      "distance": 1.0
+    },
+    {
+      "from": 6,
+      "to": 19,
+      "distance": 2.0
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "distance": 4.0
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "distance": 2.5
+    },
+    {
+      "from": 9,
+      "to": 17,
+      "distance": 1.5
+    },
+    {
+      "from": 10,
+      "to": 15,
+      "distance": 15.0
+    },
+    {
+      "from": 11,
+      "to": 15,
+      "distance": 10.0
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "distance": 1.0
+    },
+    {
+      "from": 13,
+      "to": 19,
+      "distance": 1.5
+    },
+    {
+      "from": 16,
+      "to": 8,
+      "distance": 5.0
+    },
+    {
+      "from": 17,
+      "to": 9,
+      "distance": 1.5
+    },
+    {
+      "from": 18,
+      "to": 5,
+      "distance": 3.0
+    },
+    {
+      "from": 19,
+      "to": 6,
+      "distance": 2.0
+    },
+    {
+      "from": 20,
+      "to": 1,
+      "distance": 38.0
+    },
+    {
+      "from": 21,
+      "to": 36,
+      "distance": 3.1
+    },
+    {
+      "from": 21,
+      "to": 34,
+      "distance": 5.4
+    },
+    {
+      "from": 22,
+      "to": 32,
+      "distance": 4.9
+    },
+    {
+      "from": 22,
+      "to": 32,
+      "distance": 11.2
+    },
+    {
+      "from": 23,
+      "to": 22,
+      "distance": 12.8
+    },
+    {
+      "from": 23,
+      "to": 38,
+      "distance": 10.5
+    },
+    {
+      "from": 24,
+      "to": 33,
+      "distance": 2.5
+    },
+    {
+      "from": 24,
+      "to": 34,
+      "distance": 5.5
+    },
+    {
+      "from": 25,
+      "to": 32,
+      "distance": 14.6
+    },
+    {
+      "from": 25,
+      "to": 24,
+      "distance": 11.9
+    },
+    {
+      "from": 26,
+      "to": 35,
+      "distance": 8.9
+    },
+    {
+      "from": 26,
+      "to": 38,
+      "distance": 5.6
+    },
+    {
+      "from": 27,
+      "to": 39,
+      "distance": 7.5
+    },
+    {
+      "from": 27,
+      "to": 33,
+      "distance": 14.5
+    },
+    {
+      "from": 28,
+      "to": 37,
+      "distance": 8.7
+    },
+    {
+      "from": 28,
+      "to": 21,
+      "distance": 11.6
+    },
+    {
+      "from": 29,
+      "to": 22,
+      "distance": 6.6
+    },
+    {
+      "from": 30,
+      "to": 36,
+      "distance": 14.7
+    },
+    {
+      "from": 31,
+      "to": 21,
+      "distance": 14.8
+    },
+    {
+      "from": 31,
+      "to": 39,
+      "distance": 7.1
+    },
+    {
+      "from": 32,
+      "to": 28,
+      "distance": 4.5
+    },
+    {
+      "from": 32,
+      "to": 22,
+      "distance": 6.3
+    },
+    {
+      "from": 33,
+      "to": 39,
+      "distance": 3.6
+    },
+    {
+      "from": 33,
+      "to": 22,
+      "distance": 4.5
+    },
+    {
+      "from": 34,
+      "to": 21,
+      "distance": 12.3
+    },
+    {
+      "from": 34,
+      "to": 21,
+      "distance": 8.4
+    },
+    {
+      "from": 35,
+      "to": 34,
+      "distance": 3.0
+    },
+    {
+      "from": 35,
+      "to": 40,
+      "distance": 9.2
+    },
+    {
+      "from": 36,
+      "to": 25,
+      "distance": 7.2
+    },
+    {
+      "from": 36,
+      "to": 29,
+      "distance": 8.0
+    },
+    {
+      "from": 37,
+      "to": 33,
+      "distance": 9.7
+    },
+    {
+      "from": 37,
+      "to": 31,
+      "distance": 2.5
+    },
+    {
+      "from": 38,
+      "to": 34,
+      "distance": 9.1
+    },
+    {
+      "from": 39,
+      "to": 38,
+      "distance": 9.1
+    },
+    {
+      "from": 39,
+      "to": 27,
+      "distance": 5.3
+    },
+    {
+      "from": 40,
+      "to": 31,
+      "distance": 10.8
+    },
+    {
+      "from": 41,
+      "to": 46,
+      "distance": 7.5
+    },
+    {
+      "from": 42,
+      "to": 45,
+      "distance": 7.3
+    },
+    {
+      "from": 42,
+      "to": 41,
+      "distance": 11.8
+    },
+    {
+      "from": 43,
+      "to": 60,
+      "distance": 7.6
+    },
+    {
+      "from": 43,
+      "to": 44,
+      "distance": 4.8
+    },
+    {
+      "from": 44,
+      "to": 54,
+      "distance": 3.4
+    },
+    {
+      "from": 44,
+      "to": 51,
+      "distance": 2.3
+    },
+    {
+      "from": 45,
+      "to": 48,
+      "distance": 11.2
+    },
+    {
+      "from": 45,
+      "to": 57,
+      "distance": 10.3
+    },
+    {
+      "from": 46,
+      "to": 50,
+      "distance": 3.1
+    },
+    {
+      "from": 46,
+      "to": 44,
+      "distance": 12.3
+    },
+    {
+      "from": 47,
+      "to": 59,
+      "distance": 11.4
+    },
+    {
+      "from": 47,
+      "to": 57,
+      "distance": 2.4
+    },
+    {
+      "from": 48,
+      "to": 47,
+      "distance": 2.4
+    },
+    {
+      "from": 48,
+      "to": 55,
+      "distance": 11.3
+    },
+    {
+      "from": 49,
+      "to": 50,
+      "distance": 12.0
+    },
+    {
+      "from": 49,
+      "to": 58,
+      "distance": 10.6
+    },
+    {
+      "from": 50,
+      "to": 53,
+      "distance": 9.8
+    },
+    {
+      "from": 51,
+      "to": 54,
+      "distance": 11.3
+    },
+    {
+      "from": 51,
+      "to": 55,
+      "distance": 5.6
+    },
+    {
+      "from": 52,
+      "to": 60,
+      "distance": 2.0
+    },
+    {
+      "from": 53,
+      "to": 47,
+      "distance": 2.1
+    },
+    {
+      "from": 53,
+      "to": 47,
+      "distance": 4.3
+    },
+    {
+      "from": 54,
+      "to": 55,
+      "distance": 8.1
+    },
+    {
+      "from": 54,
+      "to": 59,
+      "distance": 3.5
+    },
+    {
+      "from": 55,
+      "to": 49,
+      "distance": 9.8
+    },
+    {
+      "from": 55,
+      "to": 43,
+      "distance": 6.6
+    },
+    {
+      "from": 56,
+      "to": 58,
+      "distance": 13.3
+    },
+    {
+      "from": 57,
+      "to": 60,
+      "distance": 8.3
+    },
+    {
+      "from": 58,
+      "to": 54,
+      "distance": 5.6
+    },
+    {
+      "from": 58,
+      "to": 49,
+      "distance": 7.5
+    },
+    {
+      "from": 59,
+      "to": 41,
+      "distance": 9.1
+    },
+    {
+      "from": 59,
+      "to": 44,
+      "distance": 14.6
+    },
+    {
+      "from": 60,
+      "to": 41,
+      "distance": 6.7
+    },
+    {
+      "from": 60,
+      "to": 46,
+      "distance": 12.2
+    }
+  ]
+}
